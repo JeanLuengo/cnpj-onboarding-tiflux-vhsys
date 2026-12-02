@@ -1,0 +1,431 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --aurora-bg: #f4f6fb;
+  --aurora-surface: #ffffff;
+  --aurora-surface-2: #eef2f9;
+  --aurora-fg: #1e293b;
+  --aurora-muted: #64748b;
+  --aurora-border: #e2e8f0;
+  --aurora-accent: #1d4ed8;
+  --aurora-accent-muted: #dbeafe;
+  --aurora-success: #10b981;
+  --aurora-warning: #f59e0b;
+  --aurora-danger: #ef4444;
+  --aurora-info: #0ea5e9;
+  --aurora-yellow: #facc15;
+  --aurora-yellow-deep: #a16207;
+  --aurora-sidebar-bg: #0f172a;
+  --aurora-sidebar-fg: #f8fafc;
+  --aurora-sidebar-muted: #94a3b8;
+  --aurora-sidebar-accent: #3b82f6;
+  --aurora-sidebar-border: rgba(255, 255, 255, 0.08);
+  --aurora-primary: #4f46e5;
+  --aurora-purple: #7c3aed;
+  --aurora-purple-muted: #ede9fe;
+  /* Hub module accents: Orçamentos / Faturamento / Documentos */
+  --aurora-green: #059669;
+  --aurora-green-muted: #d1fae5;
+  --aurora-teal: #0d9488;
+  --aurora-teal-muted: #ccfbf1;
+  --aurora-amber: #d97706;
+  --aurora-amber-muted: #fef3c7;
+  --aurora-orange: #ea580c;
+  --aurora-orange-muted: #ffedd5;
+  --aurora-orange-deep: #c2410c;
+  --aurora-topbar-bg: #3730a3;
+  --aurora-overlay: rgba(2, 6, 23, 0.55);
+
+  --radius-aurora: 0.75rem;
+  --radius: var(--radius-aurora);
+
+  --background: var(--aurora-bg);
+  --foreground: var(--aurora-fg);
+  --card: var(--aurora-surface);
+  --card-foreground: var(--aurora-fg);
+  --popover: var(--aurora-surface);
+  --popover-foreground: var(--aurora-fg);
+  --primary: var(--aurora-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--aurora-surface-2);
+  --secondary-foreground: var(--aurora-fg);
+  --muted: var(--aurora-surface-2);
+  --muted-foreground: var(--aurora-muted);
+  --accent: var(--aurora-accent-muted);
+  --accent-foreground: var(--aurora-accent);
+  --destructive: var(--aurora-danger);
+  --destructive-foreground: #ffffff;
+  --border: var(--aurora-border);
+  --input: var(--aurora-border);
+  --ring: var(--aurora-accent);
+
+  --motion-duration-fast: 150ms;
+  --motion-duration-normal: 220ms;
+  --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-hover-lift: -2px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --aurora-bg: #0b1020;
+  --aurora-surface: #121a2e;
+  --aurora-surface-2: #1a2438;
+  --aurora-fg: #e8edf7;
+  --aurora-muted: #94a3b8;
+  --aurora-border: #2a3548;
+  --aurora-accent: #3b82f6;
+  --aurora-accent-muted: #1e3a5f;
+  --aurora-success: #34d399;
+  --aurora-warning: #fbbf24;
+  --aurora-danger: #f87171;
+  --aurora-info: #38bdf8;
+  --aurora-yellow: #eab308;
+  --aurora-yellow-deep: #ca8a04;
+  --aurora-sidebar-bg: #020617;
+  --aurora-sidebar-fg: #e8edf7;
+  --aurora-sidebar-muted: #7c8ba8;
+  --aurora-sidebar-accent: #60a5fa;
+  --aurora-sidebar-border: rgba(255, 255, 255, 0.06);
+  --aurora-primary: #6366f1;
+  --aurora-purple: #8b5cf6;
+  --aurora-purple-muted: #2e1065;
+  --aurora-green: #34d399;
+  --aurora-green-muted: #064e3b;
+  --aurora-teal: #2dd4bf;
+  --aurora-teal-muted: #134e4a;
+  --aurora-amber: #fbbf24;
+  --aurora-amber-muted: #78350f;
+  --aurora-orange: #fb923c;
+  --aurora-orange-muted: #7c2d12;
+  --aurora-orange-deep: #ea580c;
+  --aurora-topbar-bg: #312e81;
+  --aurora-overlay: rgba(0, 0, 0, 0.6);
+
+  --background: var(--aurora-bg);
+  --foreground: var(--aurora-fg);
+  --card: var(--aurora-surface);
+  --card-foreground: var(--aurora-fg);
+  --popover: var(--aurora-surface);
+  --popover-foreground: var(--aurora-fg);
+  --primary: var(--aurora-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--aurora-surface-2);
+  --secondary-foreground: var(--aurora-fg);
+  --muted: var(--aurora-surface-2);
+  --muted-foreground: var(--aurora-muted);
+  --accent: var(--aurora-accent-muted);
+  --accent-foreground: var(--aurora-accent);
+  --destructive: var(--aurora-danger);
+  --destructive-foreground: #ffffff;
+  --border: var(--aurora-border);
+  --input: var(--aurora-border);
+  --ring: var(--aurora-accent);
+}
+
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+
+  --color-aurora-bg: var(--aurora-bg);
+  --color-aurora-surface: var(--aurora-surface);
+  --color-aurora-surface-2: var(--aurora-surface-2);
+  --color-aurora-fg: var(--aurora-fg);
+  --color-aurora-muted: var(--aurora-muted);
+  --color-aurora-border: var(--aurora-border);
+  --color-aurora-accent: var(--aurora-accent);
+  --color-aurora-accent-muted: var(--aurora-accent-muted);
+  --color-aurora-success: var(--aurora-success);
+  --color-aurora-warning: var(--aurora-warning);
+  --color-aurora-danger: var(--aurora-danger);
+  --color-aurora-info: var(--aurora-info);
+  --color-aurora-yellow: var(--aurora-yellow);
+  --color-aurora-yellow-deep: var(--aurora-yellow-deep);
+  --color-aurora-sidebar-bg: var(--aurora-sidebar-bg);
+  --color-aurora-sidebar-fg: var(--aurora-sidebar-fg);
+  --color-aurora-sidebar-muted: var(--aurora-sidebar-muted);
+  --color-aurora-sidebar-accent: var(--aurora-sidebar-accent);
+  --color-aurora-sidebar-border: var(--aurora-sidebar-border);
+  --color-aurora-primary: var(--aurora-primary);
+  --color-aurora-purple: var(--aurora-purple);
+  --color-aurora-purple-muted: var(--aurora-purple-muted);
+  --color-aurora-green: var(--aurora-green);
+  --color-aurora-green-muted: var(--aurora-green-muted);
+  --color-aurora-teal: var(--aurora-teal);
+  --color-aurora-teal-muted: var(--aurora-teal-muted);
+  --color-aurora-amber: var(--aurora-amber);
+  --color-aurora-amber-muted: var(--aurora-amber-muted);
+  --color-aurora-orange: var(--aurora-orange);
+  --color-aurora-orange-muted: var(--aurora-orange-muted);
+  --color-aurora-orange-deep: var(--aurora-orange-deep);
+  --color-aurora-topbar-bg: var(--aurora-topbar-bg);
+  --color-aurora-overlay: var(--aurora-overlay);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+.aurora-sidebar-pattern {
+  background-color: var(--aurora-sidebar-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(255, 255, 255, 0.04) 8px,
+    rgba(255, 255, 255, 0.04) 9px
+  );
+}
+
+.logo-box-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--aurora-sidebar-bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(255, 255, 255, 0.04) 8px,
+    rgba(255, 255, 255, 0.04) 9px
+  );
+}
+
+@keyframes hub-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hub-panel-enter {
+  animation: hub-panel-in var(--motion-duration-normal) var(--motion-ease-out);
+}
+
+.aurora-motion {
+  transition-property: transform, box-shadow, border-color, background-color, opacity;
+  transition-duration: var(--motion-duration-fast);
+  transition-timing-function: var(--motion-ease-out);
+}
+
+/* Contorno fino no texto dos cards de lead — contraste vs ícone grande */
+.lead-circle-ink-light {
+  -webkit-text-stroke: 0.55px rgba(0, 0, 0, 0.45);
+  paint-order: stroke fill;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+@keyframes lead-circle-press {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes lead-circle-glow {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.lead-circle-slot {
+  position: relative;
+  display: flex;
+  height: 9rem;
+  width: 9rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .lead-circle-slot {
+    height: 9.5rem;
+    width: 9.5rem;
+  }
+}
+
+.lead-circle-btn {
+  position: relative;
+  z-index: 1;
+  height: 8rem;
+  width: 8rem;
+  transition:
+    transform var(--motion-duration-fast) var(--motion-ease-out),
+    filter var(--motion-duration-fast) var(--motion-ease-out);
+}
+
+@media (min-width: 640px) {
+  .lead-circle-btn {
+    height: 9rem;
+    width: 9rem;
+  }
+}
+
+.lead-circle-halo {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 9999px;
+  opacity: 0;
+  transition: opacity var(--motion-duration-normal) var(--motion-ease-out);
+}
+
+.lead-circle-slot.is-selected .lead-circle-halo {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lead-circle-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.07);
+  }
+
+  .lead-circle-btn:active {
+    transform: scale(0.96);
+    filter: brightness(0.96);
+  }
+
+  .lead-circle-btn.is-pressed {
+    animation: lead-circle-press 280ms var(--motion-ease-out);
+  }
+
+  .lead-circle-slot.is-selected .lead-circle-halo {
+    animation: lead-circle-glow 2.4s ease-in-out infinite;
+  }
+}
+
+.lead-circle-glow-quente {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--aurora-orange) 55%, transparent),
+    0 0 22px color-mix(in srgb, var(--aurora-orange) 70%, transparent),
+    0 0 40px color-mix(in srgb, var(--aurora-orange) 40%, transparent);
+}
+
+.lead-circle-glow-morno {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--aurora-yellow) 55%, transparent),
+    0 0 22px color-mix(in srgb, var(--aurora-yellow-deep) 70%, transparent),
+    0 0 40px color-mix(in srgb, var(--aurora-yellow) 35%, transparent);
+}
+
+.lead-circle-glow-frio {
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--aurora-info) 55%, transparent),
+    0 0 22px color-mix(in srgb, var(--aurora-info) 70%, transparent),
+    0 0 40px color-mix(in srgb, var(--aurora-accent) 40%, transparent);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--aurora-bg);
+  color: var(--aurora-fg);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--aurora-accent) 25%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  header,
+  aside {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .consult-report,
+  .dormant-report {
+    max-width: 100%;
+  }
+
+  .consult-report .rounded-2xl,
+  .dormant-report .rounded-2xl {
+    break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid var(--aurora-border);
+  }
+
+  .dormant-report table {
+    font-size: 11px;
+  }
+
+  .dormant-report thead {
+    background: var(--aurora-sidebar-bg) !important;
+    color: #fff;
+  }
+}

@@ -1,0 +1,36 @@
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dados locais (bancos SQLite, PDFs gerados, exportações)
+/data/
+*.db
+*.sqlite
+*.sqlite3
+*.csv
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# macOS / editores
+.DS_Store
+._*
+.idea/
+.vscode/
+.cursor/
+
+# Logs de auditoria locais
+docs/security_audit_log.md

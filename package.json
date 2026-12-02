@@ -1,0 +1,7 @@
+{
+  "name": "cnpj-onboarding-tiflux-vhsys",
+  "private": true,
+  "scripts": {
+    "dev:local": "npm run dev:local --prefix frontend"
+  }
+}
